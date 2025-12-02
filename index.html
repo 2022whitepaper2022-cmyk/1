@@ -1,0 +1,1370 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>宁酸勿碱？临床上该怎么补碱？</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'serif': ['Noto Serif SC', 'serif'],
+                        'sans': ['Inter', 'sans-serif']
+                    },
+                    colors: {
+                        'medical-blue': '#2563eb',
+                        'clinical-green': '#059669',
+                        'soft-gray': '#f8fafc',
+                        'accent-blue': '#3b82f6'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1.5rem;
+        }
+        .bento-item-large {
+            grid-column: span 2;
+        }
+        .citation-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #2563eb;
+        }
+        .citation-link:hover {
+            background-color: #eff6ff;
+            border-bottom: 1px solid #2563eb;
+        }
+        .toc-fixed {
+            position: fixed;
+            left: 2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 280px;
+            max-height: 70vh;
+            overflow-y: auto;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .main-content {
+            margin-left: 320px;
+            padding-right: 2rem;
+        }
+        .toc-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.875rem;
+            line-height: 1.4;
+            border-left: 2px solid transparent;
+            padding-left: 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .toc-link:hover {
+            color: #2563eb;
+            border-left-color: #2563eb;
+            background-color: #f8fafc;
+        }
+        .toc-link.active {
+            color: #2563eb;
+            border-left-color: #2563eb;
+            background-color: #eff6ff;
+        }
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+            border-left: 4px solid #2563eb;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .mermaid-container {
+            display: flex;
+            justify-content: center;
+            min-height: 300px;
+            max-height: 800px;
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mermaid-container .mermaid {
+            width: 100%;
+            max-width: 100%;
+            height: 100%;
+            cursor: grab;
+            transition: transform 0.3s ease;
+            transform-origin: center center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        .mermaid-container .mermaid svg {
+            max-width: 100%;
+            height: 100%;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .mermaid-container .mermaid:active {
+            cursor: grabbing;
+        }
+
+        .mermaid-container.zoomed .mermaid {
+            height: 100%;
+            width: 100%;
+            cursor: grab;
+        }
+
+        .mermaid-controls {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 10px;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mermaid-control-btn {
+            background: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #374151;
+            font-size: 14px;
+            min-width: 36px;
+            height: 36px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mermaid-control-btn:hover {
+            background: #f8fafc;
+            border-color: #3b82f6;
+            color: #3b82f6;
+            transform: translateY(-1px);
+        }
+
+    .mermaid-control-btn:active {
+        transform: scale(0.95);
+    }
+
+    @media (max-width: 1024px) {
+        .toc-fixed {
+            display: none;
+        }
+        .main-content {
+            margin-left: 0;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+        .mermaid-control-btn:not(.reset-zoom) {
+            display: none;
+        }
+        .mermaid-controls {
+            top: auto;
+            bottom: 15px;
+            right: 15px;
+        }
+    }
+
+    @media (min-width: 1025px) {
+        .mermaid-control-btn {
+            display: flex;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .bento-grid {
+            grid-template-columns: 1fr;
+        }
+        .bento-item-large {
+            grid-column: span 1;
+        }
+        
+        /* Responsive images */
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        /* Adjust container padding */
+        .container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        /* Adjust main content padding */
+        .main-content {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+        
+        /* Adjust hero heading */
+        .hero-heading {
+            font-size: 2.5rem;
+        }
+        
+        /* Adjust hero paragraph */
+        .hero-paragraph {
+            font-size: 1rem;
+        }
+        
+        /* Adjust case study grid */
+        .case-study-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+    </style>
+  <base target="_blank">
+</head>
+
+  <body class="bg-white font-sans text-gray-900 leading-relaxed overflow-x-hidden">
+
+    <!-- Fixed Table of Contents -->
+    <nav class="toc-fixed">
+      <h3 class="text-lg font-semibold text-gray-900 mb-4 border-b border-gray-200 pb-2">目录导航</h3>
+      <div class="space-y-1">
+        <a href="#section-1" class="toc-link">临床困惑：补碱的&#34;是与非&#34;</a>
+        <a href="#section-2" class="toc-link">补碱的核心指征与原则</a>
+        <a href="#section-3" class="toc-link">&#34;宁酸勿碱&#34;原则的解读</a>
+        <a href="#section-4" class="toc-link">不同病因下的补碱策略</a>
+        <a href="#section-5" class="toc-link">老年患者补碱的特殊考量</a>
+        <a href="#section-6" class="toc-link">病例分析：96岁男性患者</a>
+        <a href="#section-7" class="toc-link">总结与展望</a>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <!-- Hero Section with Bento Layout -->
+      <section class="min-h-screen flex items-center justify-center py-16">
+        <div class="container mx-auto px-6">
+          <div class="bento-grid max-w-6xl mx-auto">
+            <!-- Main Title -->
+            <div class="bento-item-large text-center">
+              <div class="hero-overlay p-8 rounded-2xl">
+                <h1 class="text-5xl md:text-6xl font-serif font-bold text-gray-900 mb-6 leading-tight">
+                  <span class="italic text-medical-blue">宁酸勿碱？</span>
+                  <br/>
+                  临床上该怎么补碱？
+                </h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                  基于最新临床指南的补碱治疗策略解析
+                </p>
+              </div>
+            </div>
+
+            <!-- Key Insights -->
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-lightbulb text-clinical-green text-xl mr-3"></i>
+                <h3 class="text-lg font-semibold text-gray-900">核心洞察</h3>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                补碱决策应基于动脉血pH值，而非单一的CO₂CP或HCO₃⁻。当pH &lt; 7.2时，通常需要积极补碱。
+              </p>
+            </div>
+
+            <!-- Clinical Focus -->
+            <div class="bg-gradient-to-br from-blue-50 to-green-50 p-6 rounded-xl border border-gray-200">
+              <div class="flex items-center mb-4">
+                <i class="fas fa-user-md text-medical-blue text-xl mr-3"></i>
+                <h3 class="text-lg font-semibold text-gray-900">老年科关注</h3>
+              </div>
+              <p class="text-gray-700 leading-relaxed">
+                老年患者因心肾功能储备差，补碱需&#34;减量、减慢、密切监测&#34;，并警惕碳酸氢钠带来的高钠负荷风险。
+              </p>
+            </div>
+          </div>
+
+          <!-- Symbolic Image -->
+          <div class="mt-12 text-center">
+            <img src="https://kimi-web-img.moonshot.cn/img/image2.slideserve.com/cd21c0a1cbc09a4333d0a591742ca6fdf6f9a6a8.jpg" alt="酸碱平衡医学示意图" class="mx-auto rounded-xl shadow-lg max-w-3xl w-full" size="medium" aspect="wide" query="酸碱平衡 医学示意图" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Clinical Confusion -->
+      <section id="section-1" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">临床困惑：补碱的&#34;是与非&#34;</h2>
+
+          <div class="highlight-box">
+            <p class="text-lg leading-relaxed mb-4">
+              在临床实践中，尤其是在老年科，酸碱平衡紊乱是常见的病理状态，而补碱治疗作为纠正代谢性酸中毒的重要手段，其应用时机与策略却常常引发争议。
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              许多临床医生在面对血气分析报告时，往往会陷入一些固定的思维模式，导致补碱治疗的决策出现偏差。这些困惑不仅源于对病理生理机制理解的不足，也来自于对不同临床情境下补碱指征把握的模糊。
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6 mt-12">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+              <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-exclamation-triangle text-red-600"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-3">误区一</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                看到二氧化碳结合力（CO₂CP）低就补碱
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+              <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-lungs text-orange-600"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-3">误区二</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                呼吸性酸中毒pH不低就补碱
+              </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4">
+                <i class="fas fa-balance-scale text-blue-600"></i>
+              </div>
+              <h3 class="text-lg font-semibold text-gray-900 mb-3">误区三</h3>
+              <p class="text-gray-700 text-sm leading-relaxed">
+                CO₂CP很低但pH不低时不补碱
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core Indications -->
+      <section id="section-2" class="py-16">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">补碱的核心指征与原则</h2>
+
+          <!-- pH Value Decision Tree -->
+          <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm mb-12">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6 text-center">动脉血pH值决策流程</h3>
+            <div class="mermaid-container">
+              <div class="mermaid-controls">
+                <button class="mermaid-control-btn zoom-in" title="放大">
+                  <i class="fas fa-search-plus"></i>
+                </button>
+                <button class="mermaid-control-btn zoom-out" title="缩小">
+                  <i class="fas fa-search-minus"></i>
+                </button>
+                <button class="mermaid-control-btn reset-zoom" title="重置">
+                  <i class="fas fa-expand-arrows-alt"></i>
+                </button>
+                <button class="mermaid-control-btn fullscreen" title="全屏查看">
+                  <i class="fas fa-expand"></i>
+                </button>
+              </div>
+              <div class="mermaid">
+                graph TD
+                A[&#34;动脉血pH值&#34;] --&gt; B{&#34;pH &lt; 7.2?&#34;}
+                B --&gt;|&#34;是&#34;| C[&#34;明确补碱指征
+                <br/>积极补碱治疗&#34;]
+                B --&gt;|&#34;否&#34;| D{&#34;pH 7.2-7.35?&#34;}
+                D --&gt;|&#34;是&#34;| E[&#34;结合临床症状
+                <br/>个体化决策&#34;]
+                D --&gt;|&#34;否&#34;| F[&#34;pH ≥ 7.35
+                <br/>暂不补碱&#34;]
+                E --&gt; G{&#34;严重症状?
+                <br/>休克/昏迷/心律失常&#34;}
+                G --&gt;|&#34;是&#34;| H[&#34;小剂量谨慎补碱&#34;]
+                G --&gt;|&#34;否&#34;| I[&#34;治疗原发病
+                <br/>密切监测&#34;]
+
+                style A fill:#e3f2fd,stroke:#1976d2,stroke-width:2px,color:#000
+                style C fill:#ffcdd2,stroke:#d32f2f,stroke-width:2px,color:#000
+                style F fill:#c8e6c9,stroke:#388e3c,stroke-width:2px,color:#000
+                style H fill:#fff3e0,stroke:#f57c00,stroke-width:2px,color:#000
+                style I fill:#e8f5e8,stroke:#2e7d32,stroke-width:2px,color:#000
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-gradient-to-br from-red-50 to-red-100 p-6 rounded-xl border border-red-200">
+              <h3 class="text-lg font-semibold text-red-900 mb-4 flex items-center">
+                <i class="fas fa-exclamation-circle mr-2"></i>
+                明确指征：pH &lt; 7.2
+              </h3>
+              <p class="text-red-800 mb-4">
+                当动脉血pH值低于7.2时，通常被认为是启动补碱治疗的明确指征。
+              </p>
+              <ul class="text-red-700 text-sm space-y-2">
+                <li>• 酸中毒对机体多个系统功能的负面影响显著</li>
+                <li>• 心血管系统：抑制心肌收缩力，降低心输出量</li>
+                <li>• 中枢神经系统：神经细胞活性抑制，意识障碍</li>
+                <li>• 机体代偿机制不足以维持内环境稳定</li>
+              </ul>
+              <p class="text-xs text-red-600 mt-4">
+                参考：<a href="https://health.baidu.com/m/detail/ar_6320348341410581003" class="citation-link">权威临床指南</a>
+              </p>
+            </div>
+
+            <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl border border-yellow-200">
+              <h3 class="text-lg font-semibold text-yellow-900 mb-4 flex items-center">
+                <i class="fas fa-balance-scale mr-2"></i>
+                相对指征：pH 7.2-7.35
+              </h3>
+              <p class="text-yellow-800 mb-4">
+                需要结合患者的具体临床情况进行综合判断。
+              </p>
+              <ul class="text-yellow-700 text-sm space-y-2">
+                <li>• 是否存在休克、昏迷等严重症状</li>
+                <li>• 酸中毒的病因和可逆性</li>
+                <li>• 患者的代偿能力</li>
+                <li>• 动态变化趋势</li>
+              </ul>
+              <p class="text-xs text-yellow-600 mt-4">
+                决策：高度个体化过程，权衡利弊，密切观察
+              </p>
+            </div>
+          </div>
+
+          <div class="highlight-box mt-12">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">补碱核心原则</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-2">避免过度纠正</h4>
+                <p class="text-gray-700 text-sm">
+                  防止碱中毒、低钾血症、低钙血症等并发症。&#34;小剂量、分次给予&#34;，宁少勿多。
+                </p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-2">动态监测</h4>
+                <p class="text-gray-700 text-sm">
+                  定期复查血气与电解质，根据病情调整治疗方案。危重患者每1-2小时复查。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: "宁酸勿碱" Principle -->
+      <section id="section-3" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">&#34;宁酸勿碱&#34;原则的解读</h2>
+
+          <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm mb-8">
+            <div class="flex items-start mb-6">
+              <div class="w-16 h-16 bg-clinical-green/10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fas fa-lungs text-clinical-green text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">核心适用场景：呼吸性酸中毒</h3>
+                <p class="text-gray-700 leading-relaxed">
+                  &#34;宁酸勿碱&#34;原则主要适用于由肺泡通气不足导致的呼吸性酸中毒。其根本病理生理改变是二氧化碳（CO₂）在体内潴留，治疗的核心是改善通气。
+                </p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                <h4 class="font-semibold text-blue-900 mb-2">慢性呼吸衰竭</h4>
+                <p class="text-blue-800 text-sm">
+                  如COPD患者，肾脏代偿机制使pH值维持相对正常。补碱会抑制呼吸中枢，加重CO₂潴留。
+                </p>
+              </div>
+              <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                <h4 class="font-semibold text-green-900 mb-2">急性呼吸窘迫综合征</h4>
+                <p class="text-green-800 text-sm">
+                  ARDS患者采用肺保护性通气策略，允许轻度高碳酸血症，不主张强行纠正。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-brain text-medical-blue mr-2"></i>
+                生理机制
+              </h3>
+              <p class="text-gray-700 mb-4">
+                酸性环境利于氧释放与利用（波尔效应）。
+              </p>
+              <ul class="text-gray-600 text-sm space-y-2">
+                <li>• pH下降，氧解离曲线右移</li>
+                <li>• 血红蛋白释放更多氧气到组织</li>
+                <li>• 改善组织氧供，缓解缺氧损害</li>
+                <li>• 盲目补碱可能加重组织缺氧</li>
+              </ul>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+              <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
+                <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>
+                病理风险
+              </h3>
+              <p class="text-gray-700 mb-4">
+                补碱可能抑制通气，加重CO₂潴留。
+              </p>
+              <ul class="text-gray-600 text-sm space-y-2">
+                <li>• 碱中毒抑制呼吸中枢</li>
+                <li>• 降低通气驱动，减少通气量</li>
+                <li>• 加重CO₂潴留，形成恶性循环</li>
+                <li>• 在慢性呼吸衰竭患者中尤为危险</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-8 bg-yellow-50 border border-yellow-200 p-6 rounded-xl">
+            <h3 class="text-lg font-semibold text-yellow-900 mb-4">呼吸性酸中毒补碱阈值</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-yellow-800 mb-2">一般原则</h4>
+                <p class="text-yellow-700 text-sm">
+                  不常规补碱。治疗核心是改善通气，如使用支气管扩张剂、机械通气等。
+                </p>
+              </div>
+              <div>
+                <h4 class="font-semibold text-yellow-800 mb-2">例外情况</h4>
+                <p class="text-yellow-700 text-sm">
+                  当pH &lt; 7.2时，可考虑小剂量补充，作为抢救生命的权宜之计。
+                </p>
+              </div>
+            </div>
+            <p class="text-xs text-yellow-600 mt-4">
+              参考：<a href="https://news.qq.com/rain/a/20250413A067WD00" class="citation-link">呼吸性酸中毒治疗指南</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Different Etiologies -->
+      <section id="section-4" class="py-16">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">不同病因下的补碱策略</h2>
+
+          <div class="space-y-8">
+            <!-- DKA -->
+            <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
+              <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                  <i class="fas fa-syringe text-purple-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900">糖尿病酮症酸中毒（DKA）</h3>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-3">补碱阈值：pH &lt; 6.9</h4>
+                      <p class="text-gray-700 text-sm mb-3">
+                        大多数临床指南认为，只有当动脉血pH值低于6.9时，才考虑补碱。
+                      </p>
+                      <div class="bg-red-50 p-3 rounded border border-red-200">
+                        <p class="text-red-800 text-xs">
+                          <strong>注意：</strong>常规补碱不能改善预后，反而可能增加低钾血症、脑水肿等风险。
+                        </p>
+                      </div>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-3">治疗核心：胰岛素与补液</h4>
+                  <p class="text-gray-700 text-sm mb-3">
+                    通过补充胰岛素和液体，抑制酮体生成，促进酮体清除，酸中毒可自行纠正。
+                  </p>
+                  <ul class="text-gray-600 text-xs space-y-1">
+                    <li>• 小剂量胰岛素持续静脉滴注</li>
+                    <li>• 快速足量补液恢复血容量</li>
+                    <li>• 补碱永远处于次要、辅助地位</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-4">
+                参考：<a href="http://medi-guide.meditool.cn/guidepdf/A619B726-12D4-EEF2-E3A5-A9E2C76A24BA.pdf" class="citation-link">DKA治疗指南</a>、<a href="https://www.medtrib.cn/post/detail/208fdf00-d6ce-4099-9766-45df537c46ac" class="citation-link">临床实践经验</a>
+              </p>
+            </div>
+
+            <!-- Lactic Acidosis -->
+            <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
+              <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                  <i class="fas fa-heartbeat text-blue-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900">乳酸酸中毒</h3>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-3">补碱指征：pH &lt; 7.1且对液体复苏无效</h4>
+                      <p class="text-gray-700 text-sm mb-3">
+                        经过充分的液体复苏和病因治疗后，循环状况仍未改善时才考虑。
+                      </p>
+                      <div class="bg-orange-50 p-3 rounded border border-orange-200">
+                        <p class="text-orange-800 text-xs">
+                          <strong>警示：</strong>补碱可能加重细胞内酸中毒，降低离子钙浓度。
+                        </p>
+                      </div>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-3">治疗关键：改善组织灌注</h4>
+                  <p class="text-gray-700 text-sm mb-3">
+                    所有治疗措施都应围绕迅速改善组织灌注和氧供展开。
+                  </p>
+                  <ul class="text-gray-600 text-xs space-y-1">
+                    <li>• 积极的液体复苏</li>
+                    <li>• 使用血管活性药物</li>
+                    <li>• 纠正休克和控制感染</li>
+                  </ul>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-4">
+                参考：<a href="https://health.baidu.com/m/detail/ar_6320348341410581003" class="citation-link">乳酸酸中毒处理原则</a>
+              </p>
+            </div>
+
+            <!-- CKD -->
+            <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm">
+              <div class="flex items-center mb-6">
+                <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mr-4">
+                  <i class="fas fa-kidneys text-green-600"></i>
+                </div>
+                <h3 class="text-xl font-semibold text-gray-900">慢性肾功能不全（CKD）</h3>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-3">长期管理：HCO₃⁻ &lt; 22 mmol/L时口服补碱</h4>
+                      <p class="text-gray-700 text-sm mb-3">
+                        根据KDIGO指南，当血清HCO₃⁻持续低于22 mmol/L时，建议开始口服碳酸氢钠治疗。
+                      </p>
+                      <ul class="text-gray-600 text-xs space-y-1">
+                        <li>• 延缓肾病进展</li>
+                        <li>• 改善营养状况</li>
+                        <li>• 保护骨骼健康</li>
+                      </ul>
+                </div>
+                <div>
+                  <h4 class="font-semibold text-gray-800 mb-3">急性加重：参照一般原则</h4>
+                  <p class="text-gray-700 text-sm mb-3">
+                    当酸中毒显著加重时，参照急性代谢性酸中毒处理原则。
+                  </p>
+                  <div class="bg-yellow-50 p-3 rounded border border-yellow-200">
+                    <p class="text-yellow-800 text-xs">
+                      <strong>目标：</strong>将HCO₃⁻维持在22-26 mmol/L
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-gray-500 mt-4">
+                参考：<a href="https://enbpr.org/pdf/10.5049/EBP.2023.21.1.34" class="citation-link">KDIGO临床实践指南</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Elderly Patients -->
+      <section id="section-5" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">老年患者补碱的特殊考量</h2>
+
+          <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm mb-8">
+            <div class="flex items-start mb-6">
+              <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                <i class="fas fa-user-clock text-red-600 text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900 mb-2">生理特点：心肾功能储备下降</h3>
+                <p class="text-gray-700 leading-relaxed">
+                  老年患者由于年龄相关的生理变化，在酸碱平衡紊乱治疗中面临更大挑战。
+                </p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                <h4 class="font-semibold text-red-900 mb-2">心血管系统</h4>
+                <ul class="text-red-800 text-sm space-y-1">
+                  <li>• 心肌收缩力和顺应性下降</li>
+                  <li>• 心输出量储备减少</li>
+                  <li>• 血管弹性减弱</li>
+                  <li>• 对容量负荷调节能力变差</li>
+                </ul>
+              </div>
+              <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                <h4 class="font-semibold text-blue-900 mb-2">肾脏系统</h4>
+                <ul class="text-blue-800 text-sm space-y-1">
+                  <li>• 肾小球滤过率生理性下降</li>
+                  <li>• 肾小管功能减退</li>
+                  <li>• 排酸能力减弱</li>
+                  <li>• 对钠水排泄能力下降</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">补碱原则：减量、减慢、密切监测</h3>
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-minus text-yellow-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">减量</h4>
+                <p class="text-gray-600 text-sm">
+                  静脉补碱先给计算量的1/3-1/2，避免过度纠正
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-snail text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">减慢</h4>
+                <p class="text-gray-600 text-sm">
+                  严格控制输液速度，缓慢静脉滴注
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                  <i class="fas fa-eye text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">密切监测</h4>
+                <p class="text-gray-600 text-sm">
+                  每1-2小时复查血气，动态评估治疗效果
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-orange-50 border border-orange-200 p-6 rounded-xl mt-8">
+            <h3 class="text-lg font-semibold text-orange-900 mb-4">碳酸氢钠的钠负荷风险</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-orange-800 mb-2">钠负荷计算</h4>
+                <div class="bg-white p-4 rounded border border-orange-200">
+                  <p class="text-orange-700 text-sm mb-2">
+                    <strong>100ml 8.4%碳酸氢钠 ≈ 5.8g NaCl</strong>
+                  </p>
+                  <p class="text-orange-600 text-xs">
+                    一支50ml的8.4%碳酸氢钠注射液含有约50mmol的Na⁺，相当于2.9g的氯化钠
+                  </p>
+                </div>
+              </div>
+              <div>
+                <h4 class="font-semibold text-orange-800 mb-2">对心衰患者的影响</h4>
+                <ul class="text-orange-700 text-sm space-y-1">
+                  <li>• 加重容量负荷</li>
+                  <li>• 诱发或加重心衰</li>
+                  <li>• 可能导致肺水肿</li>
+                  <li>• 必须慎之又慎</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Case Study -->
+      <section id="section-6" class="py-16">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">病例分析：96岁男性患者</h2>
+
+          <!-- Patient Overview -->
+          <div class="bg-gradient-to-r from-gray-50 to-blue-50 p-8 rounded-xl border border-gray-200 mb-8">
+            <div class="flex items-center mb-6">
+              <img src="https://kimi-web-img.moonshot.cn/img/preview.qiantucdn.com/517be379edd04376acd9698058ce5edda24ecc29.jpg!qt_h320_webp" alt="老年患者医疗场景" class="w-24 h-16 object-cover rounded-lg mr-4" size="small" aspect="wide" style="photo" query="老年患者医疗" referrerpolicy="no-referrer" data-modified="1" data-score="0.00"/>
+              <div>
+                <h3 class="text-xl font-semibold text-gray-900">患者基本信息</h3>
+                <p class="text-gray-600">96岁男性，因&#34;嗜睡、纳差伴低血压2天&#34;入院</p>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="bg-white p-4 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-gray-800 mb-2">主要诊断</h4>
+                <ul class="text-gray-700 text-sm space-y-1">
+                  <li>• 慢性肾功能不全急性加重</li>
+                  <li>• 代谢性酸中毒</li>
+                  <li>• 严重心力衰竭</li>
+                </ul>
+              </div>
+              <div class="bg-white p-4 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-gray-800 mb-2">关键指标</h4>
+                <ul class="text-gray-700 text-sm space-y-1">
+                  <li>• pH 7.35（正常）</li>
+                  <li>• HCO₃⁻ 13.8-16.7 mmol/L↓</li>
+                  <li>• PaCO₂ 25.0 mmHg↓</li>
+                </ul>
+              </div>
+              <div class="bg-white p-4 rounded-lg border border-gray-200">
+                <h4 class="font-semibold text-gray-800 mb-2">合并症</h4>
+                <ul class="text-gray-700 text-sm space-y-1">
+                  <li>• 冠心病、陈旧性心梗</li>
+                  <li>• 中度贫血（Hb 77g/L）</li>
+                  <li>• 肺部感染</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Debate Section -->
+          <div class="grid md:grid-cols-2 gap-8 mb-8">
+            <!-- Pro Side -->
+            <div class="bg-green-50 p-6 rounded-xl border border-green-200">
+              <div class="flex items-center mb-4">
+                <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center mr-3">
+                  <i class="fas fa-check text-white"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-green-900">正方观点：支持补碱</h3>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="font-semibold text-green-800 mb-2">依据</h4>
+                <p class="text-green-700 text-sm leading-relaxed">
+                  KDIGO指南推荐CKD患者HCO₃⁻ &lt; 22 mmol/L时补碱。该患者HCO₃⁻明显低于阈值。 </p>
+              </div>
+
+              <div>
+                <h4 class="font-semibold text-green-800 mb-2">方案</h4>
+                <ul class="text-green-700 text-sm space-y-1">
+                  <li>• 小剂量缓慢静脉补充</li>
+                  <li>• 病情稳定后转口服维持</li>
+                  <li>• 碳酸氢钠片650mg bid起始</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Con Side -->
+            <div class="bg-red-50 p-6 rounded-xl border border-red-200">
+              <div class="flex items-center mb-4">
+                <div class="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center mr-3">
+                  <i class="fas fa-times text-white"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-red-900">反方观点：反对补碱</h3>
+              </div>
+
+              <div class="mb-4">
+                <h4 class="font-semibold text-red-800 mb-2">依据</h4>
+                <p class="text-red-700 text-sm leading-relaxed">
+                  患者pH值正常（7.35），代偿机制有效，无严重酸中毒症状。
+                </p>
+              </div>
+
+              <div>
+                <h4 class="font-semibold text-red-800 mb-2">风险</h4>
+                <ul class="text-red-700 text-sm space-y-1">
+                  <li>• 补碱可能加重心衰</li>
+                  <li>• 显著钠负荷（100ml≈5.8g NaCl）</li>
+                  <li>• 容量负荷过重风险极高</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Final Recommendation -->
+          <div class="bg-blue-50 border border-blue-200 p-8 rounded-xl">
+            <h3 class="text-xl font-semibold text-blue-900 mb-6 flex items-center">
+              <i class="fas fa-stethoscope text-blue-600 mr-3"></i>
+              综合评估与建议
+            </h3>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-6">
+              <div>
+                <h4 class="font-semibold text-blue-800 mb-3">治疗核心</h4>
+                <ul class="text-blue-700 text-sm space-y-2">
+                  <li>• 纠正肾前性灌注不足（补液、血管活性药物）</li>
+                  <li>• 解除肾后性梗阻（导尿、解除结石）</li>
+                  <li>• 控制肺部感染</li>
+                  <li>• 处理心衰和贫血</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold text-blue-800 mb-3">补碱策略</h4>
+                <div class="bg-white p-4 rounded border border-blue-200">
+                  <p class="text-blue-800 text-sm font-semibold mb-2">
+                    暂不积极静脉补碱
+                  </p>
+                  <ul class="text-blue-700 text-xs space-y-1">
+                    <li>• 密切动态监测血气</li>
+                    <li>• 治疗原发病为主</li>
+                    <li>• 稳定后考虑小剂量口服</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white p-4 rounded border border-blue-200">
+              <p class="text-blue-800 text-sm leading-relaxed">
+                <strong>理由：</strong>患者pH值正常，代偿机制有效，风险远大于潜在获益。病因可逆，应优先纠正原发病因。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Summary -->
+      <section id="section-7" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h2 class="text-3xl font-serif font-bold text-gray-900 mb-8 text-center">总结与展望</h2>
+
+          <div class="bg-white p-8 rounded-xl border border-gray-200 shadow-sm mb-8">
+            <h3 class="text-xl font-semibold text-gray-900 mb-6 text-center">补碱决策的金标准</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-chart-line text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">pH值为首要依据</h4>
+                <p class="text-gray-600 text-sm">
+                  pH &lt; 7.2时明确补碱，7.2-7.35需结合临床判断 </p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-user-md text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">个体化评估</h4>
+                <p class="text-gray-600 text-sm">
+                  考虑临床症状、病因、患者代偿能力
+                </p>
+              </div>
+              <div class="text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-balance-scale text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">权衡利弊</h4>
+                <p class="text-gray-600 text-sm">
+                  纠正酸中毒的获益vs潜在风险
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="highlight-box">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">老年患者补碱的&#34;平衡艺术&#34;</h3>
+            <p class="text-gray-700 leading-relaxed mb-4">
+              由于心肾功能储备下降、代偿能力减弱，老年患者对补碱治疗的耐受性极差，极易发生容量负荷过重、电解质紊乱等严重并发症。
+            </p>
+            <div class="bg-white p-4 rounded border border-gray-200">
+              <p class="text-gray-800 text-sm font-semibold mb-2">核心原则：&#34;减量、减慢、密切监测&#34;</p>
+              <ul class="text-gray-600 text-xs space-y-1">
+                <li>• 静脉补碱先给计算量的1/3-1/2</li>
+                <li>• 口服补碱需谨慎评估获益与风险</li>
+                <li>• 警惕碳酸氢钠的高钠负荷风险</li>
+                <li>• 合并心衰患者必须慎之又慎</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-8 bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-xl border border-gray-200">
+            <h3 class="text-lg font-semibold text-gray-900 mb-4">未来研究方向</h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-2">技术层面</h4>
+                <ul class="text-gray-700 text-sm space-y-1">
+                  <li>• 更精准的补碱指征生物标志物</li>
+                  <li>• 新型低钠碱性药物研发</li>
+                </ul>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-800 mb-2">临床层面</h4>
+                <ul class="text-gray-700 text-sm space-y-1">
+                  <li>• 个体化补碱方案优化</li>
+                  <li>• 补碱对远期预后的影响研究</li>
+                </ul>
+              </div>
+            </div>
+            <p class="text-gray-600 text-sm mt-4 italic">
+              实现从&#34;经验性补碱&#34;到&#34;精准化补碱&#34;的跨越
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer with References -->
+      <footer class="py-12 bg-gray-900 text-gray-300">
+        <div class="container mx-auto px-6 max-w-4xl">
+          <h3 class="text-lg font-semibold text-white mb-6">参考文献</h3>
+          <div class="grid md:grid-cols-2 gap-4 text-sm">
+            <div>
+              <p class="mb-2">
+                <a href="https://news.qq.com/rain/a/20250413A067WD00" class="citation-link text-blue-400">[1]</a> 呼吸性酸中毒治疗指南
+              </p>
+              <p class="mb-2">
+                <a href="http://medi-guide.meditool.cn/guidepdf/A619B726-12D4-EEF2-E3A5-A9E2C76A24BA.pdf" class="citation-link text-blue-400">[6]</a> DKA治疗指南
+              </p>
+              <p class="mb-2">
+                <a href="https://www.medtrib.cn/post/detail/208fdf00-d6ce-4099-9766-45df537c46ac" class="citation-link text-blue-400">[4]</a> 临床实践经验
+              </p>
+            </div>
+            <div>
+              <p class="mb-2">
+                <a href="https://health.baidu.com/m/detail/ar_6320348341410581003" class="citation-link text-blue-400">[13]</a> 乳酸酸中毒处理原则
+              </p>
+              <p class="mb-2">
+                <a href="https://enbpr.org/pdf/10.5049/EBP.2023.21.1.34" class="citation-link text-blue-400">[31]</a> KDIGO临床实践指南
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+        // Initialize Mermaid with enhanced styling
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#e3f2fd',
+                primaryTextColor: '#000000',
+                primaryBorderColor: '#1976d2',
+                lineColor: '#424242',
+                secondaryColor: '#f5f5f5',
+                tertiaryColor: '#ffffff',
+                background: '#ffffff',
+                mainBkg: '#e3f2fd',
+                secondBkg: '#ffcdd2',
+                tertiaryBkg: '#c8e6c9',
+                primaryBorderColor: '#1976d2',
+                secondaryBorderColor: '#d32f2f',
+                tertiaryBorderColor: '#388e3c',
+                clusterBkg: '#f5f5f5',
+                clusterBorder: '#bdbdbd',
+                defaultLinkColor: '#424242',
+                titleColor: '#000000',
+                edgeLabelBackground: '#ffffff',
+                nodeTextColor: '#000000'
+            },
+            flowchart: {
+                htmlLabels: true,
+                curve: 'basis',
+                padding: 20,
+                nodeSpacing: 50,
+                rankSpacing: 80,
+                diagramPadding: 20,
+                useMaxWidth: true,
+                useMaxHeight: false
+            },
+            fontSize: 14,
+            fontFamily: 'Inter, sans-serif'
+        });
+
+        // Initialize Mermaid Controls for zoom and pan
+        function initializeMermaidControls() {
+            const containers = document.querySelectorAll('.mermaid-container');
+
+            containers.forEach(container => {
+            const mermaidElement = container.querySelector('.mermaid');
+            let scale = 1;
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // 触摸相关状态
+            let isTouch = false;
+            let touchStartTime = 0;
+            let initialDistance = 0;
+            let initialScale = 1;
+            let isPinching = false;
+
+            // Zoom controls
+            const zoomInBtn = container.querySelector('.zoom-in');
+            const zoomOutBtn = container.querySelector('.zoom-out');
+            const resetBtn = container.querySelector('.reset-zoom');
+            const fullscreenBtn = container.querySelector('.fullscreen');
+
+            function updateTransform() {
+                mermaidElement.style.transform = `translate(${translateX}px, ${translateY}px) scale(${scale})`;
+
+                if (scale > 1) {
+                container.classList.add('zoomed');
+                } else {
+                container.classList.remove('zoomed');
+                }
+
+                mermaidElement.style.cursor = isDragging ? 'grabbing' : 'grab';
+            }
+
+            if (zoomInBtn) {
+                zoomInBtn.addEventListener('click', () => {
+                scale = Math.min(scale * 1.25, 4);
+                updateTransform();
+                });
+            }
+
+            if (zoomOutBtn) {
+                zoomOutBtn.addEventListener('click', () => {
+                scale = Math.max(scale / 1.25, 0.3);
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+                updateTransform();
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                scale = 1;
+                translateX = 0;
+                translateY = 0;
+                updateTransform();
+                });
+            }
+
+            if (fullscreenBtn) {
+                fullscreenBtn.addEventListener('click', () => {
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) {
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) {
+                    container.msRequestFullscreen();
+                }
+                });
+            }
+
+            // Mouse Events
+            mermaidElement.addEventListener('mousedown', (e) => {
+                if (isTouch) return; // 如果是触摸设备，忽略鼠标事件
+
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                mermaidElement.style.cursor = 'grabbing';
+                updateTransform();
+                e.preventDefault();
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging && !isTouch) {
+                translateX = e.clientX - startX;
+                translateY = e.clientY - startY;
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseup', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            document.addEventListener('mouseleave', () => {
+                if (isDragging && !isTouch) {
+                isDragging = false;
+                mermaidElement.style.cursor = 'grab';
+                updateTransform();
+                }
+            });
+
+            // 获取两点之间的距离
+            function getTouchDistance(touch1, touch2) {
+                return Math.hypot(
+                touch2.clientX - touch1.clientX,
+                touch2.clientY - touch1.clientY
+                );
+            }
+
+            // Touch Events - 触摸事件处理
+            mermaidElement.addEventListener('touchstart', (e) => {
+                isTouch = true;
+                touchStartTime = Date.now();
+
+                if (e.touches.length === 1) {
+                // 单指拖动
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+
+                } else if (e.touches.length === 2) {
+                // 双指缩放
+                isPinching = true;
+                isDragging = false;
+
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                initialDistance = getTouchDistance(touch1, touch2);
+                initialScale = scale;
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging && !isPinching) {
+                // 单指拖动
+                const touch = e.touches[0];
+                translateX = touch.clientX - startX;
+                translateY = touch.clientY - startY;
+                updateTransform();
+
+                } else if (e.touches.length === 2 && isPinching) {
+                // 双指缩放
+                const touch1 = e.touches[0];
+                const touch2 = e.touches[1];
+                const currentDistance = getTouchDistance(touch1, touch2);
+
+                if (initialDistance > 0) {
+                    const newScale = Math.min(Math.max(
+                    initialScale * (currentDistance / initialDistance),
+                    0.3
+                    ), 4);
+                    scale = newScale;
+                    updateTransform();
+                }
+                }
+
+                e.preventDefault();
+            }, { passive: false });
+
+            mermaidElement.addEventListener('touchend', (e) => {
+                // 重置状态
+                if (e.touches.length === 0) {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                // 延迟重置isTouch，避免鼠标事件立即触发
+                setTimeout(() => {
+                    isTouch = false;
+                }, 100);
+                } else if (e.touches.length === 1 && isPinching) {
+                // 从双指变为单指，切换为拖动模式
+                isPinching = false;
+                isDragging = true;
+
+                const touch = e.touches[0];
+                startX = touch.clientX - translateX;
+                startY = touch.clientY - translateY;
+                }
+
+                updateTransform();
+            });
+
+            mermaidElement.addEventListener('touchcancel', (e) => {
+                isDragging = false;
+                isPinching = false;
+                initialDistance = 0;
+
+                setTimeout(() => {
+                isTouch = false;
+                }, 100);
+
+                updateTransform();
+            });
+
+            // Enhanced wheel zoom with better center point handling
+            container.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                const rect = container.getBoundingClientRect();
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const delta = e.deltaY > 0 ? 0.9 : 1.1;
+                const newScale = Math.min(Math.max(scale * delta, 0.3), 4);
+
+                // Adjust translation to zoom towards center
+                if (newScale !== scale) {
+                const scaleDiff = newScale / scale;
+                translateX = translateX * scaleDiff;
+                translateY = translateY * scaleDiff;
+                scale = newScale;
+
+                if (scale <= 1) {
+                    translateX = 0;
+                    translateY = 0;
+                }
+
+                updateTransform();
+                }
+            });
+
+            // Initialize display
+            updateTransform();
+            });
+        }
+
+        // Initialize mermaid controls after page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeMermaidControls();
+        });
+
+        // Smooth scrolling for TOC links
+        document.querySelectorAll('.toc-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Active TOC link highlighting
+        const observerOptions = {
+            rootMargin: '-20% 0px -80% 0px',
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Remove active class from all TOC links
+                    document.querySelectorAll('.toc-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    
+                    // Add active class to current section's TOC link
+                    const activeLink = document.querySelector(`a[href="#${entry.target.id}"]`);
+                    if (activeLink) {
+                        activeLink.classList.add('active');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section[id]').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+  
+
+</body></html>
